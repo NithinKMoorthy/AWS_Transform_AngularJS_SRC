@@ -1,0 +1,70 @@
+<div class="todo-list-page">
+  <div class="list-header">
+    <h2>My Todos</h2>
+    <a ui-sref="todoNew" class="btn btn-primary">+ New Todo</a>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-box">
+      <input type="text"
+             ng-model="searchText"
+             placeholder="Search todos by title..."
+             class="search-input">
+    </div>
+
+    <div class="status-filters">
+      <button ng-click="setFilter('all')"
+              ng-class="{'filter-active': filterStatus === 'all'}"
+              class="btn btn-filter">All</button>
+      <button ng-click="setFilter('active')"
+              ng-class="{'filter-active': filterStatus === 'active'}"
+              class="btn btn-filter">Active</button>
+      <button ng-click="setFilter('completed')"
+              ng-class="{'filter-active': filterStatus === 'completed'}"
+              class="btn btn-filter">Completed</button>
+    </div>
+  </div>
+
+  <loading-indicator show="loading"></loading-indicator>
+
+  <div class="error-message" ng-if="error">
+    <p>{{ error }}</p>
+    <button ng-click="loadTodos()" class="btn btn-secondary">Retry</button>
+  </div>
+
+  <div class="empty-state" ng-if="!loading && !error && (todos | todoFilter:filterStatus:searchText).length === 0">
+    <p ng-if="todos.length === 0">No todos yet. Create your first one!</p>
+    <p ng-if="todos.length > 0">No todos match your current filter.</p>
+  </div>
+
+  <ul class="todo-items" ng-if="!loading && !error">
+    <li ng-repeat="todo in todos | todoFilter:filterStatus:searchText track by todo.id"
+        ng-class="{'todo-completed': todo.completed}"
+        class="todo-item">
+
+      <div class="todo-item-content">
+        <input type="checkbox"
+               ng-checked="todo.completed"
+               ng-click="toggleComplete(todo)"
+               class="todo-checkbox">
+
+        <div class="todo-info">
+          <a ui-sref="todoDetail({id: todo.id})" class="todo-title">{{ todo.title }}</a>
+          <span class="todo-date">{{ todo.createdAt | date:'shortDate' }}</span>
+        </div>
+
+        <div class="todo-actions">
+          <a ui-sref="todoEdit({id: todo.id})" class="btn btn-small">Edit</a>
+          <button ng-click="requestDelete(todo.id)"
+                  ng-show="confirmingDeleteId !== todo.id"
+                  class="btn btn-small btn-danger">Delete</button>
+          <confirm-delete
+            ng-if="confirmingDeleteId === todo.id"
+            on-confirm="confirmDelete(todo.id)"
+            on-cancel="cancelDelete()">
+          </confirm-delete>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,27 @@
+{
+  "name": "angularjs-todo-app",
+  "version": "1.0.0",
+  "description": "AngularJS 1.8 Todo application with UI-Router",
+  "scripts": {
+    "start": "concurrently \"npm run api\" \"npm run serve\"",
+    "serve": "node server.js",
+    "api": "json-server --watch mock-api/db.json --port 3001",
+    "test": "karma start karma.conf.js --single-run",
+    "test:watch": "karma start karma.conf.js"
+  },
+  "dependencies": {
+    "angular": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-ui-router": "1.1.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "express": "^4.18.2",
+    "json-server": "^0.17.4",
+    "jasmine-core": "^5.1.1",
+    "karma": "^6.4.2",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-spec-reporter": "^0.0.36"
+  }
+}

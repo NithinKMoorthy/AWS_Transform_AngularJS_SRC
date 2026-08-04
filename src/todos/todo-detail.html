@@ -1,0 +1,49 @@
+<div class="todo-detail-page">
+  <loading-indicator show="loading"></loading-indicator>
+
+  <div class="error-message" ng-if="error">
+    <p>{{ error }}</p>
+    <button ng-click="goBack()" class="btn btn-secondary">Back to Todos</button>
+  </div>
+
+  <div ng-if="!loading && !error && todo">
+    <div class="detail-header">
+      <h2 ng-class="{'title-completed': todo.completed}">{{ todo.title }}</h2>
+      <div class="detail-actions">
+        <button ng-click="toggleComplete()" class="btn btn-secondary">
+          {{ todo.completed ? 'Reopen' : 'Complete' }}
+        </button>
+        <a ui-sref="todoEdit({id: todo.id})" class="btn btn-primary">Edit</a>
+        <button ng-click="requestDelete()"
+                ng-show="!confirmingDelete"
+                class="btn btn-danger">Delete</button>
+        <confirm-delete
+          ng-if="confirmingDelete"
+          on-confirm="confirmDelete()"
+          on-cancel="cancelDelete()">
+        </confirm-delete>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <todo-status
+        completed="todo.completed"
+        created-at="todo.createdAt"
+        updated-at="todo.updatedAt">
+      </todo-status>
+
+      <div class="detail-description" ng-if="todo.description">
+        <h3>Description</h3>
+        <p>{{ todo.description }}</p>
+      </div>
+
+      <div class="detail-description" ng-if="!todo.description">
+        <p class="no-description">No description provided.</p>
+      </div>
+    </div>
+
+    <div class="detail-footer">
+      <button ng-click="goBack()" class="btn btn-secondary">Back to Todos</button>
+    </div>
+  </div>
+</div>

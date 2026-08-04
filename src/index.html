@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html ng-app="todoApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AngularJS Todo App</title>
+  <link rel="stylesheet" href="src/styles/app.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-content">
+      <h1><a ui-sref="todos">Todo App</a></h1>
+      <span class="active-count" ng-if="activeCount !== undefined" ng-cloak>
+        {{ activeCount }} {{ activeCount === 1 ? 'item' : 'items' }} remaining
+      </span>
+    </div>
+    <nav class="main-nav">
+      <a ui-sref="todos" ui-sref-active="active">All Todos</a>
+      <a ui-sref="todoNew" ui-sref-active="active">New Todo</a>
+    </nav>
+  </header>
+
+  <main class="app-content">
+    <div ui-view></div>
+  </main>
+
+  <script src="node_modules/angular/angular.js"></script>
+  <script src="node_modules/angular-ui-router/angular-ui-router.js"></script>
+
+  <script src="src/app.module.js"></script>
+  <script src="src/app.routes.js"></script>
+  <script src="src/app.run.js"></script>
+
+  <script src="src/todos/todo.service.js"></script>
+  <script src="src/todos/todo.filter.js"></script>
+  <script src="src/todos/todo.directive.js"></script>
+  <script src="src/todos/todo-list.controller.js"></script>
+  <script src="src/todos/todo-detail.controller.js"></script>
+  <script src="src/todos/todo-form.controller.js"></script>
+
+  <script src="src/shared/notification.service.js"></script>
+  <script src="src/shared/loading.directive.js"></script>
+  <script src="src/shared/confirm-delete.directive.js"></script>
+
+</body>
+</html>

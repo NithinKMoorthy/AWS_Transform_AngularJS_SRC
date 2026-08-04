@@ -1,0 +1,52 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "Set up development environment",
+      "description": "Install Node.js, npm, and configure the IDE for AngularJS development.",
+      "completed": true,
+      "createdAt": "2026-07-28T09:00:00.000Z",
+      "updatedAt": "2026-07-29T14:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Design database schema",
+      "description": "Create the ERD and define table relationships for the project.",
+      "completed": true,
+      "createdAt": "2026-07-28T10:15:00.000Z",
+      "updatedAt": "2026-07-30T11:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Implement user authentication",
+      "description": "",
+      "completed": true,
+      "createdAt": "2026-07-29T08:00:00.000Z",
+      "updatedAt": "2026-08-04T16:27:03.025Z"
+    },
+    {
+      "id": 4,
+      "title": "Write API integration tests",
+      "description": "Cover all CRUD endpoints with integration tests using Supertest.",
+      "completed": true,
+      "createdAt": "2026-07-30T13:45:00.000Z",
+      "updatedAt": "2026-08-04T16:27:04.146Z"
+    },
+    {
+      "id": 5,
+      "title": "Deploy to staging server",
+      "description": "",
+      "completed": false,
+      "createdAt": "2026-07-31T16:00:00.000Z",
+      "updatedAt": "2026-07-31T16:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Code review for sprint 4",
+      "description": "Review pull requests from team members and provide feedback on the authentication module.",
+      "completed": true,
+      "createdAt": "2026-08-01T09:30:00.000Z",
+      "updatedAt": "2026-08-02T17:00:00.000Z"
+    }
+  ]
+}

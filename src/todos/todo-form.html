@@ -1,0 +1,51 @@
+<div class="todo-form-page">
+  <h2>{{ pageTitle }}</h2>
+
+  <loading-indicator show="loading"></loading-indicator>
+
+  <div class="error-message" ng-if="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <form name="todoForm" ng-submit="submitForm()" novalidate ng-if="!loading">
+    <div class="form-group">
+      <label for="title">Title <span class="required">*</span></label>
+      <input type="text"
+             id="title"
+             name="title"
+             ng-model="todo.title"
+             ng-minlength="1"
+             required
+             class="form-control"
+             placeholder="Enter todo title">
+      <div class="validation-error" ng-show="todoForm.title.$touched && todoForm.title.$error.required">
+        Title is required.
+      </div>
+      <div class="validation-error" ng-show="todoForm.title.$touched && todoForm.title.$error.minlength">
+        Title must be at least 1 character.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description"
+                name="description"
+                ng-model="todo.description"
+                class="form-control"
+                rows="4"
+                placeholder="Enter description (optional)"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit"
+              ng-disabled="todoForm.$invalid || submitting"
+              class="btn btn-primary">
+        {{ submitting ? 'Saving...' : (isEditing ? 'Update Todo' : 'Create Todo') }}
+      </button>
+      <button type="button"
+              ng-click="cancel()"
+              ng-disabled="submitting"
+              class="btn btn-secondary">Cancel</button>
+    </div>
+  </form>
+</div>
